@@ -10,25 +10,24 @@
 
 ## 2025 -
 
-From 2025 onwards, Advent of Code is only 12 days. I still intend to write
-Kotlin and wake up early to do them live.
+From 2025 onwards, Advent of Code is only 12 days.
 
-| Day         | 2025                                          |
-|-------------|-----------------------------------------------|
-| 1           | [:star2:](2025/src/main/kotlin/days/Day01.kt) |
-| 2           | [:star2:](2025/src/main/kotlin/days/Day02.kt) |
-| 3           | [:star2:](2025/src/main/kotlin/days/Day03.kt) |
-| 4           | [:star2:](2025/src/main/kotlin/days/Day04.kt) |
-| 5           | [:star2:](2025/src/main/kotlin/days/Day05.kt) |
-| 6           | [:star2:](2025/src/main/kotlin/days/Day06.kt) |
-| 7           | [:star2:](2025/src/main/kotlin/days/Day07.kt) |
-| 8           | [:star2:](2025/src/main/kotlin/days/Day08.kt) |
-| 9           | [:star2:](2025/src/main/kotlin/days/Day09.kt) |
-| 10          | [:star2:](2025/src/main/kotlin/days/Day10.kt) |
-| 11          | [:star2:](2025/src/main/kotlin/days/Day11.kt) |
-| 12          | [:star2:](2025/src/main/kotlin/days/Day12.kt) |
-| Total Stars | 24 :tada:                                     |
-| Language    | Kotlin                                        |
+| Day         | 2025                                          | 2026   |
+|-------------|-----------------------------------------------|--------|
+| 1           | [:star2:](2025/src/main/kotlin/days/Day01.kt) |        |
+| 2           | [:star2:](2025/src/main/kotlin/days/Day02.kt) |        |
+| 3           | [:star2:](2025/src/main/kotlin/days/Day03.kt) |        |
+| 4           | [:star2:](2025/src/main/kotlin/days/Day04.kt) |        |
+| 5           | [:star2:](2025/src/main/kotlin/days/Day05.kt) |        |
+| 6           | [:star2:](2025/src/main/kotlin/days/Day06.kt) |        |
+| 7           | [:star2:](2025/src/main/kotlin/days/Day07.kt) |        |
+| 8           | [:star2:](2025/src/main/kotlin/days/Day08.kt) |        |
+| 9           | [:star2:](2025/src/main/kotlin/days/Day09.kt) |        |
+| 10          | [:star2:](2025/src/main/kotlin/days/Day10.kt) |        |
+| 11          | [:star2:](2025/src/main/kotlin/days/Day11.kt) |        |
+| 12          | [:star2:](2025/src/main/kotlin/days/Day12.kt) |        |
+| Total Stars | 24 :tada:                                     |        |
+| Language    | Kotlin                                        | Kotlin |
 
 ## 2019 - 2024
 
