@@ -1,11 +1,12 @@
 package days
 
-class Day01 : Day(1) {
-    override fun part1() : Any {
-        return 0
-    }
+import util.product
 
-    override fun part2() : Any {
-        return 0
-    }
+class Day01 : Day(1) {
+    val ids = inputList.groupingBy{ it }.eachCount().toList()
+        .sortedBy{ it.second }
+        .map { it.first.toInt() }
+
+    override fun part1() = ids.takeLast(3).product()
+    override fun part2() = ids.take(3).product()
 }
