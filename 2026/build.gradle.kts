@@ -1,11 +1,5 @@
-import org.jetbrains.kotlin.gradle.internal.ensureParentDirsCreated
-import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
-import org.gradle.api.tasks.testing.TestDescriptor
-import org.gradle.api.tasks.testing.TestListener
-import org.gradle.api.tasks.testing.TestResult
-
 plugins {
-    kotlin("jvm") version "2.4.0"
+    kotlin("jvm") version "2.2.21"
     application
 }
 
@@ -16,17 +10,20 @@ repositories {
 }
 
 kotlin {
-    jvmToolchain(27)
-    jvmToolchain(8)
+    jvmToolchain(21)
 }
 
 dependencies {
     implementation(kotlin("reflect"))
-    implementation(kotlin("stdlib-jdk8"))
     implementation("tools.aqua:z3-turnkey:4.12.2")
 
     testImplementation(kotlin("test"))
-    testRuntimeOnly("org.junit.platform:junit-platform-launcher:1.11.4")
+    testImplementation(kotlin("test-junit5"))
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+}
+
+tasks.withType<Test>().configureEach {
+    useJUnitPlatform()
 }
 
 application {
@@ -87,19 +84,14 @@ tasks.register("newDay") {
 package days
 
 class Day$dayString : Day($dayNumber) {
-    override fun part1() : Any {
-        return 0
-    }
-
-    override fun part2() : Any {
-        return 0
-    }
+    override fun part1() = 0
+    override fun part2() = 0
 }
             """.trimIndent(),
         )
 
         val testFile = File(projectDir, "/src/test/kotlin/days/Day${dayString}Test.kt")
-        testFile.ensureParentDirsCreated()
+        testFile.parentFile.mkdirs()
         testFile.writeText(
             """
 package days
@@ -125,45 +117,7 @@ class Day${dayString}Test {
         )
 
         val testInputFile = File(projectDir, "/src/test/resources/day$dayString.txt")
-        testInputFile.ensureParentDirsCreated()
+        testInputFile.parentFile.mkdirs()
         testInputFile.writeText("")
     }
-}
-
-tasks.withType<Test>().configureEach {
-    useJUnitPlatform()
-  // turn off Gradle's own per-test lines so only ours show
-    testLogging { events() }
-
-    val green = "\u001B[32m"
-    val red = "\u001B[31m"
-    val dim = "\u001B[2m"
-    val reset = "\u001B[0m"
-
-    addTestListener(object : TestListener {
-        override fun beforeSuite(suite: TestDescriptor) {}
-        override fun beforeTest(testDescriptor: TestDescriptor) {}
-
-        override fun afterTest(test: TestDescriptor, result: TestResult) {
-            val name = "${test.className?.substringAfterLast('.')} > ${test.displayName}"
-            when (result.resultType) {
-                TestResult.ResultType.SUCCESS -> println("$green✓$reset $name")
-                TestResult.ResultType.FAILURE -> {
-                    println("$red✗ $name$reset")
-                    result.exception?.message?.lines()?.forEach { println("    $dim$it$reset") }
-                }
-                else -> println("$dim- $name (skipped)$reset")
-            }
-        }
-
-        override fun afterSuite(suite: TestDescriptor, result: TestResult) {
-            if (suite.parent == null) {
-                println(
-                    "\n${result.successfulTestCount} passed, " +
-                    "${result.failedTestCount} failed, " +
-                    "${result.skippedTestCount} skipped"
-                )
-            }
-        }
-    })
 }
