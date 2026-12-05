@@ -17,8 +17,8 @@ From 2025 onwards, Advent of Code is only 12 days.
 | 1           | [:star2:](2025/src/main/kotlin/days/Day01.kt) | [:star2:](2026/src/main/kotlin/days/Day01.kt) |
 | 2           | [:star2:](2025/src/main/kotlin/days/Day02.kt) | [:star2:](2026/src/main/kotlin/days/Day02.kt) |
 | 3           | [:star2:](2025/src/main/kotlin/days/Day03.kt) | [:star2:](2026/src/main/kotlin/days/Day03.kt) |
-| 4           | [:star2:](2025/src/main/kotlin/days/Day04.kt) |                                               |
-| 5           | [:star2:](2025/src/main/kotlin/days/Day05.kt) |                                               |
+| 4           | [:star2:](2025/src/main/kotlin/days/Day04.kt) | [:star2:](2026/src/main/kotlin/days/Day04.kt) |
+| 5           | [:star2:](2025/src/main/kotlin/days/Day05.kt) | [:star2:](2026/src/main/kotlin/days/Day05.kt) |
 | 6           | [:star2:](2025/src/main/kotlin/days/Day06.kt) |                                               |
 | 7           | [:star2:](2025/src/main/kotlin/days/Day07.kt) |                                               |
 | 8           | [:star2:](2025/src/main/kotlin/days/Day08.kt) |                                               |
