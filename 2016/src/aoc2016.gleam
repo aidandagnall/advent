@@ -1,6 +1,7 @@
 import argv
 import day
 import days/day01
+import days/day02
 import gleam/int
 import gleam/io
 import gleam/list
@@ -8,7 +9,7 @@ import gleam/result
 import gleam/string
 import simplifile
 
-const days: List(day.Day) = [day01.day01]
+const days: List(day.Day) = [day01.day01, day02.day02]
 
 pub fn main() {
   use number <- result.try(get_day_number())
@@ -20,16 +21,23 @@ pub fn main() {
   }
 }
 
-fn print_results(day: Int, p1: Int, p2: Int) {
+fn print_results(day: Int, p1: day.AdventResult, p2: day.AdventResult) {
   io.print(
     "Running Day "
     <> int.to_string(day)
     <> "\n\tPart 1:"
-    <> int.to_string(p1)
+    <> result_to_string(p1)
     <> "\n\tPart 2:"
-    <> int.to_string(p2)
+    <> result_to_string(p2)
     <> "\n",
   )
+}
+
+fn result_to_string(result: day.AdventResult) {
+  case result {
+    day.AdventInt(x) -> int.to_string(x)
+    day.AdventString(x) -> x
+  }
 }
 
 fn get_day_number() {
@@ -53,14 +61,25 @@ fn get_input(day: Int) -> List(String) {
       <> ".txt",
     )
   case file {
-    Ok(content) -> content |> string.split(on: "\n")
+    Ok(content) ->
+      content
+      |> string.split(on: "\n")
+      |> drop_last()
     Error(err) ->
       io.debug(err)
       |> panic
   }
 }
 
-fn run(day: day.Day) -> Result(#(Int, Int), Nil) {
+fn drop_last(n: List(a)) -> List(a) {
+  case n {
+    [_a] -> []
+    [a, ..rest] -> [a, ..drop_last(rest)]
+    _ -> []
+  }
+}
+
+fn run(day: day.Day) -> Result(#(day.AdventResult, day.AdventResult), Nil) {
   let input = get_input(day.number)
 
   use p1 <- result.try(day.part1(input))

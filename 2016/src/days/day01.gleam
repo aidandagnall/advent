@@ -1,4 +1,4 @@
-import day
+import day.{type AdventResult}
 import gleam/int
 import gleam/io
 import gleam/list
@@ -12,18 +12,20 @@ pub const day01 = day.Day(1, part1, part2)
 pub type Command =
   #(Turn, Int)
 
-fn part1(input: List(String)) -> Result(Int, Nil) {
+fn part1(input: List(String)) -> Result(AdventResult, Nil) {
   parse_input(input)
   |> find_all_positions()
   |> list.last()
   |> result.map(fn(x) { get_manhattan_distance(x) })
+  |> result.map(day.AdventInt)
 }
 
-fn part2(input: List(String)) -> Result(Int, Nil) {
+fn part2(input: List(String)) -> Result(AdventResult, Nil) {
   parse_input(input)
   |> find_all_positions()
   |> find_first_duplicate()
   |> result.map(fn(x) { get_manhattan_distance(x) })
+  |> result.map(day.AdventInt)
 }
 
 fn discard_error(a: Result(ok, error)) -> ok {
