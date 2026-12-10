@@ -16,6 +16,10 @@ class Day10 : Day(10) {
 
     val cache = mutableMapOf<Pair<Int, Pair<Int,Int>>, Int>()
 
+    init {
+        maps.forEachIndexed { i, map -> map.forEach { search(i, it.key) } }
+    }
+
     fun search(pointsIndex: Int, start: Pair<Int, Int>): Long {
         val points = maps[pointsIndex]
         val states = mutableListOf(start)
@@ -50,8 +54,6 @@ class Day10 : Day(10) {
         val points = maps[pointsIndex]
         val starts = points.filter { it.value == '@' }.keys.toList()
         val directions = listOf(Direction.NORTH, Direction.SOUTH, Direction.EAST, Direction.WEST)
-
-        points.forEach { if (pointsIndex to it.key !in cache) search(pointsIndex, it.key) }
 
         val h = { p: List<Pair<Int,Int>> -> p.maxOf { point -> cache[pointsIndex to point]!! } }
 
